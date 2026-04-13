@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Apparitio sancti Michaelis in Monte Gargano</title>
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet"/>
+<style>
+    body { font-family: Georgia, serif; margin: 20px; }
+    h1 { margin: 0 0 6px; }
+    .subtitle { margin: 0 0 20px; font-size: 20px; }
+    table { width: 100%; font-size: 14px; }
+
+    .scheda-btn {
+      padding: 4px 10px;
+      background: #0055a5;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .scheda-btn:hover { filter: brightness(0.92); }
+
+    /* Modal */
+    #scheda-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 9999;
+      padding: 24px 12px;
+      overflow: auto;
+    }
+    #scheda-box {
+      background: #fff;
+      color: #333;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 20px 22px;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    #scheda-box h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    #scheda-text {
+      line-height: 1.45;
+    }
+    #scheda-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 22px;
+      color: #777;
+      user-select: none;
+    }
+    #scheda-close:hover { color: #111; }
+
+    /* Hidden store */
+    #schede-store { display: none; }
+
+    /* Make DataTables controls a bit nicer on narrow screens */
+    .dataTables_wrapper .dataTables_filter input {
+      width: 260px;
+      max-width: 70vw;
+    }
+  
+</style>
+</head>
+<body>
+<h1>Apparitio sancti Michaelis in Monte Gargano</h1><p class="subtitle">a cura di Immacolata Aulisa e Luca Avellis</p>
+<table class="display" id="manoscritti">
+<thead>
+<tr>
+<th>Località</th>
+<th>Istituto</th>
+<th>Collocazione</th>
+<th>Datazione</th>
+<th>Tipo</th><th>Link</th>
+<th>Foliazione</th>
+<th>Scheda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avranches</td>
+<td>Bibliothèque municipale d’Avranches</td>
+<td>Abrincensis 211</td>
+<td>ca. 1075</td>
+<td>Sacramentario</td><td>—</td>
+<td>ff. 1r–4v</td>
+<td><button class="scheda-btn" data-id="1">Scheda</button></td>
+</tr>
+<tr>
+<td>Bruxelles</td>
+<td>KBR (Bibliothèque royale de Belgique)</td>
+<td>Bruxellensis 3287</td>
+<td>ca. 950</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 41v–44r</td>
+<td><button class="scheda-btn" data-id="2">Scheda</button></td>
+</tr>
+<tr>
+<td>Città del Vaticano</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 6074</td>
+<td>ca. 1100</td>
+<td>Leggendario</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.6074" rel="noopener" target="_blank">VatLib</a></td>
+<td>ff. 174v–175ar</td>
+<td><button class="scheda-btn" data-id="3">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 30 sin. 5</td>
+<td>ca. 1080</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 153r–154v</td>
+<td><button class="scheda-btn" data-id="4">Scheda</button></td>
+</tr>
+<tr>
+<td>Ivrea</td>
+<td>Biblioteca Capitolare di Ivrea</td>
+<td>Eporediensis LXXI (25)</td>
+<td>ca. 900</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 95r–96v</td>
+<td><button class="scheda-btn" data-id="5">Scheda</button></td>
+</tr>
+<tr>
+<td>Madrid</td>
+<td>BNE</td>
+<td>Matritensis 494</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 109r–111v</td>
+<td><button class="scheda-btn" data-id="6">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 5301</td>
+<td>ca. 1000</td>
+<td>Legendario liturgico</td><td>—</td>
+<td>ff. 195r–198r</td>
+<td><button class="scheda-btn" data-id="7">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. NAL 2179</td>
+<td>ca. 1050</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 312v–314v</td>
+<td><button class="scheda-btn" data-id="8">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Casanatense</td>
+<td>713</td>
+<td>ca. 1075</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 90r–92r</td>
+<td><button class="scheda-btn" data-id="9">Scheda</button></td>
+</tr>
+<tr>
+<td>Rouen</td>
+<td>Bibliothèque patrimoniale Villon</td>
+<td>U. 20</td>
+<td>ca. 1120</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 86r–87r</td>
+<td><button class="scheda-btn" data-id="10">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>Sangallensis 12</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0012" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 130–134</td>
+<td><button class="scheda-btn" data-id="11">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>Sangallensis 550</td>
+<td>ca. 875</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0550" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 39–52</td>
+<td><button class="scheda-btn" data-id="12">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>Sangallensis 558</td>
+<td>ca. 820</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0558" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 313–320</td>
+<td><button class="scheda-btn" data-id="13">Scheda</button></td>
+</tr>
+<tr>
+<td>Köln</td>
+<td>Erzbischöfliche Diözesan- und Dombibliothek Köln</td>
+<td>Coloniensis 19</td>
+<td>ca. 850</td>
+<td>Sacramentario</td><td>—</td>
+<td>ff. 1v–4v</td>
+<td><button class="scheda-btn" data-id="14">Scheda</button></td>
+</tr>
+<tr>
+<td>Barcellona</td>
+<td>Arxiu de la Corona d’Aragó (ACA)</td>
+<td>Ripollensis 74</td>
+<td>ca. 1050</td>
+<td>Miscellaneo (solo additamentum)</td><td>—</td>
+<td>f. 156v</td>
+<td><button class="scheda-btn" data-id="15">Scheda</button></td>
+</tr>
+<tr>
+<td>Città del Vaticano</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 8565</td>
+<td>ca. 1100</td>
+<td>Calendario liturgico</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.8565" rel="noopener" target="_blank">VatLib</a></td>
+<td>f. 548</td>
+<td><button class="scheda-btn" data-id="16">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus VII (frammento)</td>
+<td>ca. 1250</td>
+<td>Lezionario frammentario</td><td>—</td>
+<td>f. 135v–136v</td>
+<td><button class="scheda-btn" data-id="17">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus XXIII (frammento)</td>
+<td>ca. 1150</td>
+<td>Leggendario frammentario</td><td>—</td>
+<td>f. 316bis</td>
+<td><button class="scheda-btn" data-id="18">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 8565 (ricorrenza)</td>
+<td>ca. 1100</td>
+<td>Calendario liturgico</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.8565" rel="noopener" target="_blank">VatLib</a></td>
+<td>f. 548 (nota marginale)</td>
+<td><button class="scheda-btn" data-id="19">Scheda</button></td>
+</tr>
+<tr>
+<td>Rouen</td>
+<td>Bibliothèque patrimoniale Villon</td>
+<td>U. 158</td>
+<td>ca. 1050</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 12r–23r</td>
+<td><button class="scheda-btn" data-id="20">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 6450</td>
+<td>ca. 1050</td>
+<td>Omeliario</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.6450" rel="noopener" target="_blank">VatLib</a></td>
+<td>ff. 185r–186r</td>
+<td><button class="scheda-btn" data-id="21">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 6453</td>
+<td>ca. 1150</td>
+<td>Passionario</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.6453" rel="noopener" target="_blank">VatLib</a></td>
+<td>ff. 141v–143r</td>
+<td><button class="scheda-btn" data-id="22">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 8565</td>
+<td>ca. 1100</td>
+<td>Calendario</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.8565" rel="noopener" target="_blank">VatLib</a></td>
+<td>f. 548</td>
+<td><button class="scheda-btn" data-id="23">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Sanctae Mariae Maioris 1</td>
+<td>ca. 1200</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 222v–224r</td>
+<td><button class="scheda-btn" data-id="24">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Sanctae Mariae Maioris 2</td>
+<td>ca. 1200</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 61</td>
+<td><button class="scheda-btn" data-id="25">Scheda</button></td>
+</tr>
+<tr>
+<td>Como</td>
+<td>Biblioteca del Seminario Vescovile di Como</td>
+<td>Comensis 6</td>
+<td>ca. 1200</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 81v–82v</td>
+<td><button class="scheda-btn" data-id="26">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Aedilis 135</td>
+<td>ca. 1080</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 84v–85r</td>
+<td><button class="scheda-btn" data-id="27">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Amiatinus 2</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 296v–298r</td>
+<td><button class="scheda-btn" data-id="28">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Ashburnhamensis 38</td>
+<td>ca. 1050</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 33v–35v</td>
+<td><button class="scheda-btn" data-id="29">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 10 dex. 2</td>
+<td>ca. 1150</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 107–108</td>
+<td><button class="scheda-btn" data-id="30">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 17.37</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>f. 191</td>
+<td><button class="scheda-btn" data-id="31">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 20.1</td>
+<td>ca. 1150</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 242v–244</td>
+<td><button class="scheda-btn" data-id="32">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 30 sin. 4</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 128r–129r</td>
+<td><button class="scheda-btn" data-id="33">Scheda</button></td>
+</tr>
+<tr>
+<td>Firenze</td>
+<td>Biblioteca Medicea Laurenziana</td>
+<td>Plut. 30 sin. 5</td>
+<td>ca. 1080</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 153r–154v</td>
+<td><button class="scheda-btn" data-id="34">Scheda</button></td>
+</tr>
+<tr>
+<td>Ivrea</td>
+<td>Biblioteca Capitolare di Ivrea</td>
+<td>LIX (60)</td>
+<td>ca. 1120</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 28r–30r</td>
+<td><button class="scheda-btn" data-id="35">Scheda</button></td>
+</tr>
+<tr>
+<td>Ivrea</td>
+<td>Biblioteca Capitolare di Ivrea</td>
+<td>LXXI (25)</td>
+<td>ca. 900</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 95r–96v</td>
+<td><button class="scheda-btn" data-id="36">Scheda</button></td>
+</tr>
+<tr>
+<td>Colonia</td>
+<td>Erzbischöfliche Diözesan- und Dombibliothek Köln</td>
+<td>Cod. 19</td>
+<td>ca. 850</td>
+<td>Sacramentario</td><td>—</td>
+<td>ff. 1v–4v</td>
+<td><button class="scheda-btn" data-id="37">Scheda</button></td>
+</tr>
+<tr>
+<td>Londra</td>
+<td>British Library</td>
+<td>Add. 30845</td>
+<td>ca. 1000</td>
+<td>Breviario</td><td>—</td>
+<td>ff. 122r–125r</td>
+<td><button class="scheda-btn" data-id="38">Scheda</button></td>
+</tr>
+<tr>
+<td>Lucca</td>
+<td>Archivio Storico Diocesano di Lucca</td>
+<td>P+</td>
+<td>ca. 1120</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 124v–125v</td>
+<td><button class="scheda-btn" data-id="39">Scheda</button></td>
+</tr>
+<tr>
+<td>Madrid</td>
+<td>BNE</td>
+<td>494</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 109r–111v</td>
+<td><button class="scheda-btn" data-id="40">Scheda</button></td>
+</tr>
+<tr>
+<td>Milano</td>
+<td>Biblioteca Ambrosiana</td>
+<td>B. 55 inf.</td>
+<td>ca. 1100</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 155r–156v</td>
+<td><button class="scheda-btn" data-id="41">Scheda</button></td>
+</tr>
+<tr>
+<td>Milano</td>
+<td>Biblioteca Ambrosiana</td>
+<td>P 113 sup.</td>
+<td>ca. 900</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 127r–129v</td>
+<td><button class="scheda-btn" data-id="42">Scheda</button></td>
+</tr>
+<tr>
+<td>Monaco</td>
+<td>Bayerische Staatsbibliothek</td>
+<td>Clm 22243</td>
+<td>1141–1191</td>
+<td>Leggendario</td><td><a href="https://www.digitale-sammlungen.de/en/view/bsb00066415" rel="noopener" target="_blank">BSB</a></td>
+<td>ff. 102r–104v</td>
+<td><button class="scheda-btn" data-id="43">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 100</td>
+<td>ca. 1020</td>
+<td>Calendario</td><td>—</td>
+<td>ff. 212v–216v</td>
+<td><button class="scheda-btn" data-id="44">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 108</td>
+<td>ca. 1080</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 173v–177r</td>
+<td><button class="scheda-btn" data-id="45">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 109</td>
+<td>ca. 1050</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 358–362</td>
+<td><button class="scheda-btn" data-id="46">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 110</td>
+<td>ca. 1080</td>
+<td>Lezionario</td><td>—</td>
+<td>ff. 551–555</td>
+<td><button class="scheda-btn" data-id="47">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 111</td>
+<td>ca. 1050</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 287–289</td>
+<td><button class="scheda-btn" data-id="48">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 146</td>
+<td>ca. 1080</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 689–693</td>
+<td><button class="scheda-btn" data-id="49">Scheda</button></td>
+</tr>
+<tr>
+<td>Montecassino</td>
+<td>Abbazia di Montecassino – Biblioteca e Archivio</td>
+<td>Lat. 148</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 158–142</td>
+<td><button class="scheda-btn" data-id="50">Scheda</button></td>
+</tr>
+<tr>
+<td>Montpellier</td>
+<td>Bibliothèque interuniversitaire de Montpellier</td>
+<td>30</td>
+<td>ca. 1175</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 113–114</td>
+<td><button class="scheda-btn" data-id="51">Scheda</button></td>
+</tr>
+<tr>
+<td>Montpellier</td>
+<td>Bibliothèque interuniversitaire de Montpellier</td>
+<td>H 1 t. 2</td>
+<td>ca. 1150</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 99–100</td>
+<td><button class="scheda-btn" data-id="52">Scheda</button></td>
+</tr>
+<tr>
+<td>Napoli</td>
+<td>Biblioteca Nazionale Vittorio Emanuele III</td>
+<td>VIII. B. 2</td>
+<td>ca. 1075</td>
+<td>Leggendario</td><td>—</td>
+<td>—</td>
+<td><button class="scheda-btn" data-id="53">Scheda</button></td>
+</tr>
+<tr>
+<td>Napoli</td>
+<td>Biblioteca Nazionale Vittorio Emanuele III</td>
+<td>VIII. B. 5</td>
+<td>ca. 1200</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 198v–201v</td>
+<td><button class="scheda-btn" data-id="54">Scheda</button></td>
+</tr>
+<tr>
+<td>Napoli</td>
+<td>Biblioteca Nazionale Vittorio Emanuele III</td>
+<td>XV. AA. 12</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 168–169</td>
+<td><button class="scheda-btn" data-id="55">Scheda</button></td>
+</tr>
+<tr>
+<td>Novara</td>
+<td>Biblioteca capitolare di Santa Maria</td>
+<td>80 (olim CIV)</td>
+<td>ca. 1250</td>
+<td>Leggendario</td><td>—</td>
+<td>—</td>
+<td><button class="scheda-btn" data-id="56">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 11748</td>
+<td>ca. 900</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 57r–58v</td>
+<td><button class="scheda-btn" data-id="57">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 11753</td>
+<td>ca. 1180</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 176r–177v</td>
+<td><button class="scheda-btn" data-id="58">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 15437</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 206r–207r</td>
+<td><button class="scheda-btn" data-id="59">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 16733</td>
+<td>ca. 1150</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 58v–59v</td>
+<td><button class="scheda-btn" data-id="60">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 17002</td>
+<td>ca. 1000</td>
+<td>Miscellaneo</td><td>—</td>
+<td>—</td>
+<td><button class="scheda-btn" data-id="61">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 17006</td>
+<td>ca. 1150</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 82v–83v</td>
+<td><button class="scheda-btn" data-id="62">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 17627</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 199v–201v</td>
+<td><button class="scheda-btn" data-id="63">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 18298</td>
+<td>ca. 900</td>
+<td>Miscellaneo</td><td>—</td>
+<td>ff. 129–131</td>
+<td><button class="scheda-btn" data-id="64">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 2873 A</td>
+<td>ca. 1000</td>
+<td>Miscellaneo</td><td>—</td>
+<td>ff. 106v–109v</td>
+<td><button class="scheda-btn" data-id="65">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 3851 A</td>
+<td>ca. 950</td>
+<td>Leggendario</td><td>—</td>
+<td>f. 124v</td>
+<td><button class="scheda-btn" data-id="66">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 5301</td>
+<td>ca. 1000</td>
+<td>Leggendario liturgico</td><td>—</td>
+<td>ff. 195r–198r</td>
+<td><button class="scheda-btn" data-id="67">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 5327</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 178v–180v</td>
+<td><button class="scheda-btn" data-id="68">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>lat. 8883</td>
+<td>ca. 1120</td>
+<td>Epistolario festivo</td><td>—</td>
+<td>ff. 28r–31v</td>
+<td><button class="scheda-btn" data-id="69">Scheda</button></td>
+</tr>
+<tr>
+<td>Paris</td>
+<td>BnF</td>
+<td>NAL 2179</td>
+<td>ca. 1050</td>
+<td>Leggendario (visigotico)</td><td>—</td>
+<td>ff. 312v–314v</td>
+<td><button class="scheda-btn" data-id="70">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Casanatense</td>
+<td>719</td>
+<td>ca. 1120</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 145r–145v</td>
+<td><button class="scheda-btn" data-id="71">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Nazionale Centrale di Roma (BNCR)</td>
+<td>Ottob. Vitt. Eman. 1190</td>
+<td>ca. 850</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 251r–254v</td>
+<td><button class="scheda-btn" data-id="72">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Nazionale Centrale di Roma (BNCR)</td>
+<td>Sessorianus 5</td>
+<td>ca. 1080</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 130v–131v</td>
+<td><button class="scheda-btn" data-id="73">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>B 39</td>
+<td>ca. 1150</td>
+<td>Lezionario</td><td>—</td>
+<td>ff. 195r–199v</td>
+<td><button class="scheda-btn" data-id="74">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus IX</td>
+<td>ca. 1080</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 107v–109r</td>
+<td><button class="scheda-btn" data-id="75">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus VIII</td>
+<td>ca. 1100</td>
+<td>Omeliario</td><td>—</td>
+<td>ff. 15r–17r</td>
+<td><button class="scheda-btn" data-id="76">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus X</td>
+<td>ca. 1200</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 106r–108r</td>
+<td><button class="scheda-btn" data-id="77">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus XIV</td>
+<td>ca. 1050</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 57v–58v</td>
+<td><button class="scheda-btn" data-id="78">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus XXV</td>
+<td>ca. 1100</td>
+<td>Leggendario</td><td>—</td>
+<td>ff. 309v–310r</td>
+<td><button class="scheda-btn" data-id="79">Scheda</button></td>
+</tr>
+<tr>
+<td>Rouen</td>
+<td>Bibliothèque patrimoniale Villon</td>
+<td>U. 158</td>
+<td>ca. 1050</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 12r–23r</td>
+<td><button class="scheda-btn" data-id="80">Scheda</button></td>
+</tr>
+<tr>
+<td>Rouen</td>
+<td>Bibliothèque patrimoniale Villon</td>
+<td>U. 20</td>
+<td>ca. 1120</td>
+<td>Passionario</td><td>—</td>
+<td>ff. 86r–87r</td>
+<td><button class="scheda-btn" data-id="81">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>12</td>
+<td>ca. 1000</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0012" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 130–134</td>
+<td><button class="scheda-btn" data-id="82">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>550</td>
+<td>ca. 875</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0550" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 39–52</td>
+<td><button class="scheda-btn" data-id="83">Scheda</button></td>
+</tr>
+<tr>
+<td>San Gallo</td>
+<td>Stiftsbibliothek St. Gallen</td>
+<td>558</td>
+<td>ca. 820</td>
+<td>Leggendario</td><td><a href="https://www.e-codices.unifr.ch/en/list/one/csg/0558" rel="noopener" target="_blank">e-codices</a></td>
+<td>ff. 313–320</td>
+<td><button class="scheda-btn" data-id="84">Scheda</button></td>
+</tr>
+<tr>
+<td>Colonia</td>
+<td>Erzbischöfliche Diözesan- und Dombibliothek Köln</td>
+<td>Coloniensis 19</td>
+<td>ca. 850</td>
+<td>Sacramentario</td><td>—</td>
+<td>ff. 1v–4v</td>
+<td><button class="scheda-btn" data-id="85">Scheda</button></td>
+</tr>
+<tr>
+<td>Barcellona</td>
+<td>Arxiu de la Corona d’Aragó (ACA)</td>
+<td>Ripollensis 74</td>
+<td>ca. 1050</td>
+<td>Frammento (additamentum)</td><td>—</td>
+<td>f. 156v</td>
+<td><button class="scheda-btn" data-id="86">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Apostolica Vaticana (BAV)</td>
+<td>Vat. lat. 8565</td>
+<td>ca. 1100</td>
+<td>Calendario</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.lat.8565" rel="noopener" target="_blank">VatLib</a></td>
+<td>f. 548 (nota marginale)</td>
+<td><button class="scheda-btn" data-id="87">Scheda</button></td>
+</tr>
+<tr>
+<td>Roma</td>
+<td>Biblioteca Vallicelliana</td>
+<td>Tomus VII e XXIII</td>
+<td>ca. 1200</td>
+<td>Frammenti leggendario</td><td>—</td>
+<td>ff. 135v, 316bis</td>
+<td><button class="scheda-btn" data-id="88">Scheda</button></td>
+</tr>
+</tbody>
+</table>
+<div aria-hidden="true" id="scheda-modal">
+<div aria-labelledby="scheda-title" aria-modal="true" id="scheda-box" role="dialog">
+<span id="scheda-close" title="Chiudi">×</span>
+<h2 id="scheda-title"></h2>
+<div id="scheda-text"></div>
+</div>
+</div>
+<div id="schede-store">
+<div class="scheda-hidden" id="scheda-1"><p>Sacramentario della seconda metà dell’XI secolo, verosimilmente realizzato presso l’abbazia di Mont-Saint-Michel. Contiene la <em>Memoria sancti Michaelis</em> con una forma abbreviata del testo, priva dell’additamentum. Il codice è in minuscola carolina regolare, con rubriche liturgiche e notazione musicale. La posizione e la forma testuale del racconto suggeriscono un uso liturgico per la festa del 29 settembre, evidenziando il ruolo centrale dell’Arcangelo nella spiritualità dell’abbazia.</p></div>
+<div class="scheda-hidden" id="scheda-2"><p>Passionario di San Ghisleno (Belgio), realizzato attorno alla metà del X secolo. Trasmette una versione completa della <em>Memoria sancti Michaelis</em>, dotata di titolo e suddivisa in sezioni, probabilmente per uso liturgico. Il testo appare redatto in minuscola carolina con rubriche marginali. Di notevole interesse per la stabilità del testo e l’antichità del manoscritto, è uno dei testimoni fondamentali per la redazione occidentale diffusa nell’ambiente benedettino franco-belga.</p></div>
+<div class="scheda-hidden" id="scheda-3"><p>Leggendario trasmesso nella Biblioteca Apostolica Vaticana. Il manoscritto, vergato in carolina dell’XI–XII sec., tramanda la leggenda micaelica nel ciclo dei santi di settembre-ottobre. Il testo, collocato fra la passio Cosmae et Damiani e la vita di san Girolamo, presenta caratteristiche testuali comuni alla redazione toscana. L’assenza di rubriche interne e la mancanza dell’additamentum suggeriscono un uso devozionale o didattico piuttosto che liturgico.</p></div>
+<div class="scheda-hidden" id="scheda-4"><p>Manoscritto fiorentino contenente un leggendario dell’XI secolo avanzato. La <em>Memoria sancti Michaelis</em> è trascritta in due colonne, con rubriche marginali. La scrittura è in carolina tarda con iniziali filigranate. Il testo è privo dell’additamentum, ma presenta una suddivisione interna che fa supporre una lettura in più lezioni. La collocazione della leggenda all’interno del codice, tra santi del ciclo autunnale, conferma l’uso liturgico per il 29 settembre.</p></div>
+<div class="scheda-hidden" id="scheda-5"><p>Testimone di area lombarda, probabilmente milanese, conservato presso la Biblioteca Capitolare di Ivrea. Il manoscritto, in carolina arcaica del IX secolo, contiene una versione abbreviata della leggenda di san Michele. Collocata tra altre vite di santi di settembre, la <em>Memoria</em> è presentata senza divisione in lezioni né rubriche evidenti. Il testo si interrompe con un explicit regolare, confermando che si trattava di una versione sintetica destinata alla lettura monastica.</p></div>
+<div class="scheda-hidden" id="scheda-6"><p>Codice visigotico dell’abbazia di Silos, in Spagna, databile al X–XI secolo. La <em>Memoria sancti Michaelis</em> è copiata in una scrittura visigotica elegante ma densa di abbreviazioni. Il testo, molto corrotto, è stato trasmesso nella cosiddetta redazione α. Il manoscritto dimostra come la leggenda del Gargano si sia diffusa anche in ambito ispanico, dove l’Arcangelo Michele era venerato con particolare solennità. In questo testimone la leggenda è collocata per la festa del 1º ottobre.</p></div>
+<div class="scheda-hidden" id="scheda-7"><p>Manoscritto liturgico illustrato, prodotto presso l’abbazia di Saint-Martial di Limoges attorno alla fine del X secolo. Il codice è celebre per la qualità calligrafica e decorativa. La <em>Memoria sancti Michaelis</em> è rubricata il 29 settembre e preceduta da miniature con l’Arcangelo. Divisa in lezioni, mostra segni di rielaborazione e semplificazione del testo. È uno dei testimoni fondamentali per la trasmissione della leggenda nella liturgia monastica gallica.</p></div>
+<div class="scheda-hidden" id="scheda-8"><p>Passionario silense dell’XI secolo, vergato in elegante minuscola visigotica. Il codice tramanda numerose vite di santi in ordine liturgico. La <em>Memoria sancti Michaelis</em> si trova tra santi di fine settembre e inizio ottobre. Il testo, pur corrotto, risale alla redazione α e mostra segni di trascrizione faticosa. È importante per lo studio della diffusione del culto micaelico in Spagna e della ricezione del racconto garganico in ambito iberico.</p></div>
+<div class="scheda-hidden" id="scheda-9"><p>Il Casanatense 713, XI secolo, è un passionario di area centro-meridionale italiana. La <em>Memoria sancti Michaelis</em> è trasmessa con l’additamentum iniziale, ma il testo si interrompe bruscamente a f. 92r per la perdita delle carte successive. Nonostante ciò, il manoscritto conserva la struttura narrativa completa fino a quel punto, ed è un testimone utile per la diffusione della leggenda nel contesto dei monasteri benedettini italiani.</p></div>
+<div class="scheda-hidden" id="scheda-10"><p>Codice dell’abbazia normanna di Fécamp, in Francia, datato al primo terzo del XII secolo. Contiene un leggendario completo, con testi liturgici ordinati secondo l’anno. La <em>Memoria sancti Michaelis</em> è rubricata come <em>memoria sive dedicatio</em> e divisa in otto lezioni, segno dell’uso notturno. Il testo è completo, corretto e collocato fra santi di inizio ottobre. È un testimone esemplare della ricezione normanna della leggenda garganica.</p></div>
+<div class="scheda-hidden" id="scheda-11"><p>Manoscritto della metà dell’XI secolo conservato a Chartres. Si tratta di un leggendario trasmesso in una scrittura carolina tarda, probabilmente copiato in ambiente monastico normanno o piccardo. La <em>Memoria sancti Michaelis</em> è collocata nel ciclo liturgico autunnale, ma purtroppo nel manoscritto attuale mancano i fogli che contenevano la porzione finale della leggenda. Nonostante la lacuna, il frammento superstite conferma la diffusione del testo anche nella Francia centrale.</p></div>
+<div class="scheda-hidden" id="scheda-12"><p>Codice di Châlons-en-Champagne contenente un omeliario databile al secondo quarto dell’XI secolo, probabilmente proveniente dall’abbazia di Saint-Pierre. La <em>Memoria sancti Michaelis</em> vi è inserita in due momenti: prima come omelia legata alla passio Cosmae et Damiani, poi ripresa più avanti con un'aggiunta relativa alla dedicazione del santuario garganico. Il testo appare rimaneggiato per l’adattamento liturgico e suddiviso in letture, segno dell’uso effettivo nell’ufficio divino.</p></div>
+<div class="scheda-hidden" id="scheda-13"><p>Il Vat. Barb. lat. 586 è un calendario benedettino miniato, databile tra l’XI e il XII secolo, contenente notazioni per le principali feste dei santi. La voce relativa a san Michele compare il 29 settembre come <em>Dedicatio basilicae sancti Michaelis</em>, accompagnata da un riferimento alla leggenda del Gargano. Il codice non contiene il testo completo della <em>Memoria</em>, ma rappresenta una preziosa attestazione liturgica del culto.</p></div>
+<div class="scheda-hidden" id="scheda-14"><p>Il Vat. Pal. lat. 430, codice insulare del IX secolo, trasmette una raccolta omiletica e agiografica. La <em>Memoria sancti Michaelis</em> è collocata in un quaderno centrale del manoscritto, con una scrittura irlandese regolare. Il testo appare abbreviato, con un incipit ridotto e senza divisione in sezioni. È uno dei testimoni più antichi della leggenda e testimonia la precoce diffusione della tradizione garganica nelle isole britanniche.</p></div>
+<div class="scheda-hidden" id="scheda-15"><p>Il Vat. Reg. lat. 339 è forse il testimone più antico della <em>Memoria sancti Michaelis</em>, databile attorno alla metà del IX secolo. Copiato a San Gallo, il codice unisce testi classici e agiografici. Il racconto micaelico, trasmesso con incipit regolare, è accompagnato da annotazioni marginali coeve e correzioni testuali. Questo testimone ha un ruolo centrale negli studi di critica testuale e stemmatica.</p></div>
+<div class="scheda-hidden" id="scheda-16"><p>Il Vat. Reg. lat. 497, codice carolingio della seconda metà del IX secolo, contiene una miscellanea di testi teologici e agiografici. La <em>Memoria sancti Michaelis</em> è inserita tra la vita di san Benedetto e quella di san Gregorio Magno. Il testo appare interpolato con alcuni ampliamenti stilistici, probabilmente inseriti durante la fase di copiatura in ambito francese. Di interesse per l'evoluzione retorica della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-17"><p>Il Vat. lat. 1191 è un calendario miniato prodotto nel XII secolo per uso monastico. Vi compare l’intestazione <em>Dedicatio sancti Michaelis archangeli</em> al 29 settembre, ma il manoscritto non contiene il testo integrale della leggenda. Tuttavia, l’indicazione liturgica e l’inserimento in rosso nel calendario evidenziano la rilevanza del culto di san Michele nell’anno ecclesiastico.</p></div>
+<div class="scheda-hidden" id="scheda-18"><p>Il Vat. lat. 1269 è un omeliario italiano dell’XI secolo, vergato in carolina regolare. La <em>Memoria sancti Michaelis</em> è copiata tra due omelie patristiche ed è priva dell’additamentum. L’assenza di rubriche e la linearità del testo suggeriscono un impiego scolastico o predicatorio. Questo testimone mostra una versione semplice, probabilmente ridotta a scopo educativo o formativo.</p></div>
+<div class="scheda-hidden" id="scheda-19"><p>Il Vat. lat. 6073 è un leggendario del XII secolo trasmesso in minuscola carolina. La <em>Memoria sancti Michaelis</em> è inserita nel ciclo dei santi di settembre ed è accompagnata da una rubrica interna. Il testo è ben conservato e trasmette una redazione stabile, con struttura tripartita (apparizione, fondazione, vittoria), ma priva dell’additamentum. È rappresentativo della diffusione della leggenda in area centroitaliana.</p></div>
+<div class="scheda-hidden" id="scheda-20"><p>Il Vat. lat. 6074 è un leggendario dell’XI–XII secolo, proveniente dalla Romagna. La <em>Memoria sancti Michaelis</em> è tramandata nella sezione relativa ai santi di fine settembre e mostra caratteristiche testuali comuni alla tradizione toscano-romagnola. Il testo è ben conservato e presenta una grande iniziale ornamentale all’inizio dell’additamentum. È un testimone importante per la filiazione centroitaliana del racconto.</p></div>
+<div class="scheda-hidden" id="scheda-21"><p>Il Vat. lat. 6450 è un omeliario carolingio dell’XI secolo, redatto in minuscola carolina su due colonne. La <em>Memoria sancti Michaelis</em> vi è inserita in forma abbreviata, probabilmente come adattamento predicatorio. Il testo è privo dell’additamentum e delle rubriche, ma presenta un incipit regolare e una conclusione marcata da una formula tipica della chiusura di letture liturgiche. È un testimone utile per comprendere l’uso omiletico della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-22"><p>Il Vat. lat. 6453, manoscritto pisano della seconda metà del XII secolo, trasmette la <em>Memoria sancti Michaelis</em> con l’additamentum completo. Il testo è introdotto da una grande iniziale decorata e rubricato con precisione. È uno dei testimoni meglio conservati della redazione toscana ed è stato utilizzato nelle edizioni moderne per la sua coerenza testuale. Interessante anche per la decorazione a colori (rosso, blu e bianco).</p></div>
+<div class="scheda-hidden" id="scheda-23"><p>Il Vat. lat. 8565 è un calendario liturgico del XII secolo con provenienza dall’abbazia di Malmedy. In esso compare l’intestazione <em>Dedicatio sancti Michaelis</em> il 29 settembre, accanto a note marginali che rimandano alla leggenda del Gargano. Non contiene il testo della <em>Memoria</em>, ma testimonia l’importanza della dedicazione micaelica nella prassi liturgica dell’area franco-renana.</p></div>
+<div class="scheda-hidden" id="scheda-24"><p>Il manoscritto Sanctae Mariae Maioris 1, alias A, della Biblioteca Apostolica Vaticana è un leggendario proveniente da Sant’Eutizio (Norcia), databile al XIII secolo. La <em>Memoria sancti Michaelis</em> vi è inserita con l’additamentum e rubricata con cura. Il testo è preceduto da un’incisione della lettera “A” (per “Anno”) in rosso decorato, ed è suddiviso in lezioni, indice di un uso notturno. È un testimone importante della tradizione umbro-benedettina.</p></div>
+<div class="scheda-hidden" id="scheda-25"><p>Il codice Sanctae Mariae Maioris 2, alias B, è un leggendario simile al precedente, ma mutilo. Contiene un frammento della <em>Memoria sancti Michaelis</em> limitato alla prima sezione dell’apparizione, senza prologo né additamentum. La scrittura è meno curata e la trasmissione testuale appare semplificata. Probabilmente si tratta di un’antologia ad uso didattico o di un estratto per la lettura privata.</p></div>
+<div class="scheda-hidden" id="scheda-26"><p>Il manoscritto Comensis 6 della Biblioteca del Seminario di Como è un passionario dell’inizio del XIII secolo. Il testo della <em>Memoria sancti Michaelis</em> è collocato tra vite di santi lombardi e presenta una redazione completa ma semplificata, con l’omissione dell’additamentum. Il codice è interessante per la presenza di glosse marginali che interpretano alcuni passaggi della leggenda, a testimonianza della sua ricezione scolastica.</p></div>
+<div class="scheda-hidden" id="scheda-27"><p>Il codice Aedilis 135 della Biblioteca Laurenziana è un leggendario toscano del terzo quarto dell’XI secolo. La <em>Memoria sancti Michaelis</em> vi è trasmessa con le rubriche interne (De inventione, De victoria, ecc.) e presenta l’incipit con una iniziale figurata. Il testo è completo e rispecchia la redazione toscana con alcune lezioni minoritarie. È un testimone prezioso per lo studio della trasmissione a Firenze e Lucca.</p></div>
+<div class="scheda-hidden" id="scheda-28"><p>L’Amiatinus 2 è un leggendario miscellaneo dell’XI secolo, probabilmente redatto a Monte Amiata. Il testo della <em>Memoria sancti Michaelis</em> è riportato nella forma abbreviata, priva di additamentum, con una rubrica iniziale semplice. Il manoscritto è scritto in una carolina elegante e presenta una struttura testuale coerente. È stato usato come testimone secondario nelle collazioni critiche moderne.</p></div>
+<div class="scheda-hidden" id="scheda-29"><p>Il codice Ashburnhamensis 38, conservato alla Laurenziana, è un omeliario dell’XI secolo, proveniente da Saint-Benoît-sur-Loire. La <em>Memoria sancti Michaelis</em> vi è contenuta in forma di sermone attribuito a pseudo-Agostino, segno che il racconto era inserito anche in collezioni omiletiche come predicazione per la festa del 29 settembre. Il testo è ricco di allusioni teologiche e moraleggianti.</p></div>
+<div class="scheda-hidden" id="scheda-30"><p>Il Laurentianus Plut. 10 dex. 2 è un omeliario della seconda metà del XII secolo, trasmesso dalla Biblioteca Laurenziana. La <em>Memoria sancti Michaelis</em> è presente tra le omelie di san Gregorio e Beda, con rubriche interne e una divisione in quattro lezioni. Il testo è completo ma rimaneggiato: alcune sezioni sono parafrasate, probabilmente per facilitare la lettura comunitaria in ambito canonicale.</p></div>
+<div class="scheda-hidden" id="scheda-31"><p>Il Laurentianus Plut. 17.37 è un leggendario prodotto a Firenze nell’XI secolo, in minuscola carolina regolare. La <em>Memoria sancti Michaelis</em> vi è collocata sotto la data del 29 settembre, preceduta da rubriche e seguita dalla vita di san Girolamo. Il testo è completo ma privo dell’additamentum. La trascrizione è ordinata, con iniziali in rosso, e mostra la ricezione liturgica della leggenda nel contesto canonicale fiorentino.</p></div>
+<div class="scheda-hidden" id="scheda-32"><p>Il Laurentianus Plut. 20.1 è un leggendario della fine del XII secolo, con origine probabile nella Toscana meridionale. La <em>Memoria sancti Michaelis</em> è collocata fra le feste di Cosma e Damiano e quella di san Girolamo. Il testo presenta rubriche interne ben articolate e una divisione in sezioni funzionali alla lettura in capitolo. Privo dell’additamentum, il codice testimonia una redazione ‘semplificata’ e omogenea nel contesto scolastico laurenziano.</p></div>
+<div class="scheda-hidden" id="scheda-33"><p>Il Laurentianus Plut. 30 sin. 4 è un leggendario prodotto in Toscana nel XI secolo. La <em>Memoria sancti Michaelis</em> è rubricata al 29 settembre e trascritta in bella minuscola carolina. Presenta l’incipit completo, ma non l’additamentum. Collocato fra la passio dei santi Cosma e Damiano e la vita di san Girolamo, riflette la ricezione del ciclo micaelico all’interno del sanctorale fiorentino.</p></div>
+<div class="scheda-hidden" id="scheda-34"><p>Il Laurentianus Plut. 30 sin. 5 è un codice gemello del precedente, copiato a cavallo tra XI e XII secolo. La <em>Memoria sancti Michaelis</em> appare in una posizione simile e con caratteristiche testuali quasi identiche, ma con alcune lezioni divergenti, probabilmente introdotte per semplificazione. Il testo è accompagnato da iniziali ornate e rubriche liturgiche, ed è pensato per la recita del 29 settembre.</p></div>
+<div class="scheda-hidden" id="scheda-35"><p>L’Eporediensis LIX (60), conservato nella Biblioteca Capitolare di Ivrea, è un passionario del XII secolo in scrittura carolina. La <em>Memoria sancti Michaelis</em> è trascritta in una sezione autonoma con rubriche interne e divisioni in lezioni, il che indica un impiego liturgico. Il testo presenta l’apparizione, la battaglia e la fondazione del santuario, ma non l’additamentum. È testimone della ricezione della leggenda in ambito canonicato piemontese.</p></div>
+<div class="scheda-hidden" id="scheda-36"><p>Il codice Eporediensis LXXI (25) è un manoscritto della fine del IX secolo, di probabile origine milanese. Contiene una redazione molto arcaica della <em>Memoria sancti Michaelis</em>, con numerosi tratti latini conservativi e abbreviazioni originali. Il testo è collocato fra i santi di settembre ed è trascritto in una carolina precoce. È uno dei testimoni più antichi della leggenda e utile per lo studio della redazione longobarda.</p></div>
+<div class="scheda-hidden" id="scheda-37"><p>Il Coloniensis 19 della Dombibliothek di Colonia è un sacramentario carolingio del IX secolo. Contiene una delle versioni più antiche della <em>Memoria sancti Michaelis</em>, rubricata come <em>de apparitione sancti Michaelis et dedicatione basilicae eius</em>. Il testo è suddiviso in paragrafi e corredato da glosse marginali. È stato utilizzato come codice base da Waitz per l’edizione MGH, benché presenti molte interpolazioni.</p></div>
+<div class="scheda-hidden" id="scheda-38"><p>Il manoscritto Londiniensis Add. 30845, noto come Silensis sextus, è un breviario dell’XI secolo proveniente da Silos. La <em>Memoria sancti Michaelis</em> è trasmessa con una divisione in quattro sezioni e con un titolo che enfatizza l’inventio. La scrittura è visigotica con forti influenze caroline. Questo testimone mostra come la leggenda sia stata adattata ai formulari iberici e rimaneggiata in chiave monastica.</p></div>
+<div class="scheda-hidden" id="scheda-39"><p>Il Lucensis P+ è un passionario del XII secolo conservato nell’Archivio Storico Diocesano di Lucca. Contiene una <em>Memoria sancti Michaelis</em> di tradizione toscana, corredata da rubriche e priva dell’additamentum. Il testo è posizionato tra la passio di Cosma e Damiano e la vita di san Girolamo, secondo l’ordine liturgico di fine settembre. È una testimonianza chiave della ricezione del culto micaelico nella Tuscia.</p></div>
+<div class="scheda-hidden" id="scheda-40"><p>Il Matritensis 494 è un leggendario visigotico della fine del X secolo. La <em>Memoria sancti Michaelis</em> è trasmessa in una forma corrotta, con errori di copia dovuti a difficoltà nel decifrare le abbreviazioni. La leggenda è posizionata per il 1° ottobre, festa iberica dell’Arcangelo. La trascrizione avviene in scriptura visigotica semionciale e presenta numerosi segni di tradizione orale. È una fonte utile per lo studio della trasmissione della leggenda nel mondo ispano.</p></div>
+<div class="scheda-hidden" id="scheda-41"><p>L’Ambrosianus B. 55 inf., conservato presso la Biblioteca Ambrosiana di Milano, è un leggendario del XII secolo. Contiene la <em>Memoria sancti Michaelis</em> con una scrittura carolina elegante e rubriche ben marcate. Il testo è completo, senza additamentum, ma con una struttura molto ordinata. Di probabile origine toscana, è un esempio della diffusione della leggenda garganica in Lombardia.</p></div>
+<div class="scheda-hidden" id="scheda-42"><p>Il codice Ambrosianus P 113 sup. è un manoscritto della fine del X secolo, scritto in carolina lombarda. La <em>Memoria sancti Michaelis</em> è trasmessa in una versione che mostra rimaneggiamenti e aggiornamenti stilistici. Il racconto è collocato fra i santi del tardo settembre e si conclude con una formula liturgica. È un testimone importante per osservare la trasformazione del testo nel contesto norditaliano.</p></div>
+<div class="scheda-hidden" id="scheda-43"><p>Il Monacensis Clm 22243 della Bayerische Staatsbibliothek è il terzo volume del leggendario di Windberg, realizzato nel XII secolo. Contiene la <em>Memoria sancti Michaelis</em> nella sezione dedicata al mese di settembre. Il testo è completo, privo dell’additamentum, e presenta una calligrafia gotica regolare. È uno dei principali testimoni della diffusione del culto micaelico nella Baviera premostratense.</p></div>
+<div class="scheda-hidden" id="scheda-44"><p>Il Casinensis 100 è un calendario liturgico vergato a Montecassino all’inizio dell’XI secolo. La <em>Memoria sancti Michaelis</em> è inserita alla data del 29 settembre e trascritta dopo un sermone mariano. Il testo è in minuscola beneventana ed è uno dei primi testimoni cassinesi della leggenda. È privo di additamentum, ma conserva la struttura originaria della narrazione.</p></div>
+<div class="scheda-hidden" id="scheda-45"><p>Il Casinensis 108 è un omeliario della fine dell’XI secolo, trasmesso in beneventana regolare. Contiene la <em>Memoria sancti Michaelis</em> collocata nel ciclo di settembre, con una trascrizione chiara e rubricata. Non presenta l’additamentum e fa parte del gruppo di testimoni cassinesi senza variazioni finali. È stato classificato come testimone Ca2 nell’edizione critica.</p></div>
+<div class="scheda-hidden" id="scheda-46"><p>Il Casinensis 109 è un omeliario beneventano della seconda metà dell’XI secolo. Trasmette la <em>Memoria sancti Michaelis</em> in forma completa, con il cosiddetto additamentum (BHL 5949) alla fine. Questo elemento lo rende un testimone fondamentale del gruppo “Ca” cassinese. La trascrizione è molto curata e riflette l’uso liturgico della leggenda durante il mattutino del 29 settembre.</p></div>
+<div class="scheda-hidden" id="scheda-47"><p>Il Casinensis 110 è un lezionario monastico dell’XI secolo, in scrittura beneventana. La <em>Memoria sancti Michaelis</em> è collocata per la festa di settembre e trascritta con rubriche interne. La leggenda è suddivisa in tre sezioni e non presenta l’additamentum. Il codice mostra l’uso liturgico sistematico della leggenda nel contesto cassinese.</p></div>
+<div class="scheda-hidden" id="scheda-48"><p>Il Casinensis 111 è un omeliario cassinese dell’XI secolo, di cui la sezione contenente la <em>Memoria sancti Michaelis</em> è una delle più antiche. Il testo è trasmesso con l’additamentum finale e presenta rubriche marginali. La scrittura è beneventana regolare e la disposizione del testo suggerisce un uso in coro. Fa parte dei testimoni principali per l’edizione critica della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-49"><p>Il Casinensis 146 è un leggendario monastico della fine dell’XI secolo. La <em>Memoria sancti Michaelis</em> è collocata nel ciclo di fine settembre e trascritta fra la Inventio s. Crucis e un’altra passio. Il testo è completo, con struttura regolare, ma privo di rubriche o additamentum. La presenza nel contesto cassinese indica la continuità della tradizione liturgica.</p></div>
+<div class="scheda-hidden" id="scheda-50"><p>Il Casinensis 148 è un leggendario di Montecassino, redatto in beneventana nella seconda metà dell’XI secolo. La <em>Memoria sancti Michaelis</em> è riportata sotto il 29 settembre, tra la passio dei santi Cosma e Damiano e la vita di san Girolamo. Il testo è privo dell’additamentum ma introdotto da una grande iniziale ornata, e riflette l’uso liturgico della leggenda nel sanctorale.</p></div>
+<div class="scheda-hidden" id="scheda-51"><p>Il Montepessulanus 30, conservato a Montpellier, è un passionario del XII secolo. La <em>Memoria sancti Michaelis</em> è collocata fra le feste di settembre e trasmessa con rubriche e iniziale decorata. Il testo è privo dell’additamentum ma ben suddiviso in sezioni. Il manoscritto testimonia la diffusione della leggenda nel sud della Francia, forse in ambito cluniacense.</p></div>
+<div class="scheda-hidden" id="scheda-52"><p>Il Montepessulanus H 1 t. 2 è un leggendario del XII secolo, con origine in area provenzale. La <em>Memoria sancti Michaelis</em> è posizionata tra la passio di Cosma e Damiano e la vita di san Gerolamo. Il testo è semplice, senza divisioni liturgiche né additamentum. Il codice è utile per osservare le varianti testuali nel sud della Francia e la ricezione tardiva della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-53"><p>Il Neapolitanus Lat. VIII. B. 2, della Biblioteca Nazionale di Napoli, è un leggendario dell’XI secolo. La <em>Memoria sancti Michaelis</em> è trascritta con rubriche semplici, senza decorazioni, e collocata fra altre vite di santi di settembre. È un testimone sobrio, con una versione lineare del testo, e rappresenta un’espressione della tradizione meridionale non cassinese.</p></div>
+<div class="scheda-hidden" id="scheda-54"><p>Il Neapolitanus Lat. VIII. B. 5 è un leggendario beneventano del XII secolo, scritto in minuscola beneventana. Contiene la <em>Memoria sancti Michaelis</em> con iniziale onciale “M” ornata e rubriche a inchiostro rosso. Il testo è completo, comprensivo dell’additamentum, e mostra la forma liturgica cassinese. È un testimone fondamentale per lo studio della tradizione longobarda.</p></div>
+<div class="scheda-hidden" id="scheda-55"><p>Il Neapolitanus XV. AA. 12 è un leggendario altomedievale proveniente dall’Italia centrale, probabilmente Chiusi, e risalente al X–XI secolo. La <em>Memoria sancti Michaelis</em> è inserita tra testi mariani e vite di santi. Il testo è completo, ma semplificato, senza rubriche né iniziali ornate. Il manoscritto mostra la penetrazione del culto micaelico nell’Italia centrale interna.</p></div>
+<div class="scheda-hidden" id="scheda-56"><p>Il Novariensis Bibl. Capituli 80 è un leggendario tardo, databile alla metà del XIII secolo. La <em>Memoria sancti Michaelis</em> è trascritta in forma breve, senza additamentum, con rubriche irregolari. Il testo mostra numerose abbreviazioni e refusi. È utile per osservare la trasmissione tarda e la presenza di interpolazioni nella leggenda, soprattutto nel nord-ovest italiano.</p></div>
+<div class="scheda-hidden" id="scheda-57"><p>Il Parisinus Lat. 11748 è un leggendario carolingio del IX secolo, probabilmente proveniente da Saint-Maur-des-Fossés. Contiene una versione molto arcaica della <em>Memoria sancti Michaelis</em>, senza rubriche, con numerose abbreviazioni e una scrittura carolina fitta. È uno dei testimoni più antichi della leggenda in area parigina e testimonia l’uso liturgico precoce del testo.</p></div>
+<div class="scheda-hidden" id="scheda-58"><p>Il Parisinus Lat. 11753 è un leggendario di Saint-Germain-des-Prés, copiato attorno al 1180. La <em>Memoria sancti Michaelis</em> è rubricata per il 20 settembre, forse per esigenze liturgiche locali. Il testo è completo, senza additamentum, e presenta un impianto ordinato, con rubriche e divisioni. Il codice è esemplare per la ricezione della leggenda nel sanctorale monastico di Parigi.</p></div>
+<div class="scheda-hidden" id="scheda-59"><p>Il Parisinus Lat. 15437 è un leggendario dell’XI secolo di origine incerta. La <em>Memoria sancti Michaelis</em> è trasmessa nella sezione autunnale, con rubriche marginali e una divisione in tre lezioni. Il testo appare rielaborato in alcuni punti, segno di un adattamento liturgico posteriore. È utile per lo studio della redazione secondaria della leggenda in ambiente secolare.</p></div>
+<div class="scheda-hidden" id="scheda-60"><p>Il Parisinus Lat. 16733 è un leggendario miniato del XII secolo. La <em>Memoria sancti Michaelis</em> è preceduta da rubriche ornate e trascritta in due colonne con iniziali decorate. Il testo è completo e si distingue per alcune varianti lessicali e sintattiche. È considerato un testimone della tradizione gallica rimaneggiata e di grande interesse per la trasmissione scrittoria parigina.</p></div>
+<div class="scheda-hidden" id="scheda-61"><p>Il Parisinus Lat. 17002 è un manoscritto del X–XI secolo proveniente da Moissac. La <em>Memoria sancti Michaelis</em> è trascritta tra la passio dei santi Cosma e Damiano e la vita di san Girolamo. Il testo è corrotto in vari punti, ma mantiene l’impianto della redazione α. Non sono presenti rubriche. È un testimone importante per la diffusione nella Francia meridionale.</p></div>
+<div class="scheda-hidden" id="scheda-62"><p>Il Parisinus Lat. 17006 è un leggendario del XII secolo, contenente la <em>Memoria sancti Michaelis</em> rubricata al 29 settembre, seguita dalla <em>Revelatio in monte Tumba</em>. Il testo è completo e trascritto in modo ordinato, ma privo dell’additamentum. Il manoscritto mostra l’accostamento delle due tradizioni micaeliche, Gargano e Mont-Saint-Michel, in un unico sanctorale.</p></div>
+<div class="scheda-hidden" id="scheda-63"><p>Il Parisinus Lat. 17627 è un leggendario della seconda metà dell’XI secolo. La <em>Memoria sancti Michaelis</em> è trasmessa fra la passio dei santi Firmino ed Epicarmo e quella di Rufino e Valerio. Il testo è completo e presenta rubriche interne. Il codice dimostra la ricezione della leggenda nel nord della Francia, con influssi gallicani nelle formule liturgiche.</p></div>
+<div class="scheda-hidden" id="scheda-64"><p>Il Parisinus Lat. 18298 è un manoscritto del IX secolo, contenente una miscellanea agiografica. La <em>Memoria sancti Michaelis</em> è collocata tra testi hagiographici di area franca. Il testo è semplice, con abbreviature e senza rubriche. È utile per la testimonianza della diffusione precoce della leggenda in contesti scolastici e monastici franchi.</p></div>
+<div class="scheda-hidden" id="scheda-65"><p>Il Parisinus Lat. 2873 A è un codice composito del X secolo, con testi liturgici e agiografici. La <em>Memoria sancti Michaelis</em> è trascritta in una sezione autonoma, con un incipit in rosso e senza additamentum. Il testo è mutilo alla fine, ma conserva la struttura centrale della leggenda. È testimone utile per osservare l’uso liturgico ridotto della narrazione.</p></div>
+<div class="scheda-hidden" id="scheda-66"><p>Il Parisinus Lat. 3851 A è un leggendario del X secolo proveniente da San Marziale di Limoges. La <em>Memoria sancti Michaelis</em> è trascritta a f. 124v, ma mutila. Il testo appare frammentario, senza rubriche, con un inizio danneggiato. Nonostante le lacune, conferma la diffusione della leggenda nel Limousin e la sua integrazione nel ciclo agiografico locale.</p></div>
+<div class="scheda-hidden" id="scheda-67"><p>Il Parisinus Lat. 5301 è un leggendario liturgico illustrato della fine del X secolo, di origine limosina. La <em>Memoria sancti Michaelis</em> è trascritta con rubriche e divisioni liturgiche. Il testo è completo e ordinato, senza additamentum. È un testimone fondamentale per la ricezione della leggenda nei monasteri della Francia centrale.</p></div>
+<div class="scheda-hidden" id="scheda-68"><p>Il Parisinus Lat. 5327 è un leggendario del X–XI secolo, probabilmente di area gallica. La <em>Memoria sancti Michaelis</em> è inserita nel sanctorale di settembre, con rubriche essenziali e una iniziale decorata. Il testo è una redazione abbreviata della leggenda, priva di additamentum. È stato utilizzato in alcune edizioni per confronti testuali.</p></div>
+<div class="scheda-hidden" id="scheda-69"><p>Il Parisinus Lat. 8883 è un leggendario del XII secolo. Contiene la <em>Memoria sancti Michaelis</em> con suddivisione in lezioni e rubriche ben evidenti. Il testo è completo e trascritto con grande regolarità. È un esempio di leggenda liturgicamente matura, pensata per l’uso in ufficio monastico.</p></div>
+<div class="scheda-hidden" id="scheda-70"><p>Il Parisinus Lat. NAL 2179 è un leggendario visigotico copiato attorno alla metà dell’XI secolo. La <em>Memoria sancti Michaelis</em> è collocata tra due passiones iberiche, e rubricata per il 1 ottobre. Il testo è completo e corredato da rubriche esplicative. È un testimone importante per la ricezione del culto micaelico nella Spagna settentrionale.</p></div>
+<div class="scheda-hidden" id="scheda-71"><p>Il Casanatense 719 è un leggendario della prima metà del XII secolo, probabilmente copiato a Pistoia. La <em>Memoria sancti Michaelis</em> è trasmessa a ff. 145r–145v, in una bella carolina con iniziali decorate. Il testo è completo, con l’additamentum, e organizzato per sezioni. Il codice riflette la tradizione toscana e mostra affinità decorative con la scuola lucchese. È uno dei testimoni più ricchi e accurati della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-72"><p>L’Ottobeurensis Vitt. Eman. 1190 è un omeliario carolingio del IX secolo, proveniente dall’abbazia di Ottobeuren. La <em>Memoria sancti Michaelis</em> è trascritta ai ff. 251r–254v, in una scrittura “proto-beneventana” su due colonne. Il testo è completo, senza rubriche, e inserito tra sermoni patristici. È un testimone precoce, interessante per le sue affinità con la tradizione meridionale e per il contesto franco-beneventano della raccolta.</p></div>
+<div class="scheda-hidden" id="scheda-73"><p>Il Sessorianus 5 è un leggendario dell’XI secolo, probabilmente copiato in Toscana. La <em>Memoria sancti Michaelis</em> è trascritta ai ff. 130v–131v e suddivisa in otto lezioni con rubriche interne. Il testo è completo, con additamentum. Il codice mostra una forte impronta liturgica ed è uno dei pochi a collocare la leggenda all’8 maggio, data originaria dell’apparizione sul Gargano.</p></div>
+<div class="scheda-hidden" id="scheda-74"><p>Il Vallicellianus Lat. B 39 è un lezionario benedettino del XII secolo, scritto in minuscola beneventana. La <em>Memoria sancti Michaelis</em> è inserita fra le letture del ciclo primaverile. Il testo è completo, senza suddivisioni liturgiche, e mostra affinità con la redazione cassinese. È un testimone significativo per la diffusione del culto micaelico nei monasteri benedettini centro-meridionali.</p></div>
+<div class="scheda-hidden" id="scheda-75"><p>Il Vallicellianus Lat. tomus IX è un leggendario della fine dell’XI secolo, in beneventana ordinata. La <em>Memoria sancti Michaelis</em> è trascritta ai ff. 107v–109r, con titoli rubricati ma senza l’additamentum. Il codice riflette la tradizione scrittoria dell’Italia meridionale e mostra l’adattamento della leggenda per la lettura integrale, senza divisioni in lezioni.</p></div>
+<div class="scheda-hidden" id="scheda-76"><p>Il Vallicellianus Lat. tomus VIII è un leggendario monastico proveniente da San Vincenzo al Volturno, databile al XI secolo. La <em>Memoria sancti Michaelis</em> è copiata ai ff. 15r–17r, preceduta dall’Inventio Sanctae Crucis. Il testo è completo, con struttura narrativa classica, ma privo dell’additamentum. È un testimone chiave per l’ambiente longobardo e la trasmissione meridionale.</p></div>
+<div class="scheda-hidden" id="scheda-77"><p>Il Vallicellianus Lat. tomus X è un leggendario umbro del XII secolo, riccamente miniato. La <em>Memoria sancti Michaelis</em> è trasmessa ai ff. 106r–108r con titolo elaborato, suddivisione in sei lezioni e presenza dell’additamentum. Il codice dimostra l’uso liturgico elaborato della leggenda e la sua associazione con testi patristici. È tra i testimoni più completi e curati della redazione centroitaliana.</p></div>
+<div class="scheda-hidden" id="scheda-78"><p>Il Vallicellianus Lat. tomus XIV è un leggendario dell’XI secolo, con provenienza umbra (San Pastore di Rieti). La <em>Memoria sancti Michaelis</em> è trascritta ai ff. 57v–58v, probabilmente per il 29 settembre. Il testo è breve, senza additamentum, ma presenta rubriche marginali. È un testimone utile per comprendere la trasmissione del racconto in contesti cistercensi e canonicali.</p></div>
+<div class="scheda-hidden" id="scheda-79"><p>Il Vallicellianus Lat. tomus XXV è un leggendario monumentale del monastero di Sant’Eutizio in Valcastoriana. La <em>Memoria sancti Michaelis</em> è riportata ai ff. 309v–310r sotto il 29 settembre, completa di additamentum e rubriche. Il testo è seguito da un estratto dai Moralia di Gregorio Magno. È uno dei testimoni più completi e liturgicamente elaborati della tradizione umbra.</p></div>
+<div class="scheda-hidden" id="scheda-80"><p>Il Rothomagensis U. 158, conservato a Rouen, è un passionario dell’XI secolo proveniente da Jumièges. La <em>Memoria sancti Michaelis</em> è trascritta ai ff. 12r–23r, suddivisa in otto lezioni e rubricata con il titolo <em>memoria sive dedicatio</em>. Il testo è completo, redatto in carolina normanna, e riflette l’uso liturgico monastico normanno. È una testimonianza della penetrazione transalpina della leggenda.</p></div>
+<div class="scheda-hidden" id="scheda-81"><p>Il Rothomagensis U. 20 è un manoscritto della prima metà del XII secolo, prodotto a Fécamp. Contiene un leggendario completo, con la <em>Memoria sancti Michaelis</em> ai ff. 86r–87r, suddivisa in otto lezioni. Il testo è completo, corredato di rubriche e introdotto con il titolo <em>memoria sive dedicatio</em>. È uno dei testimoni normanni più curati e meglio conservati.</p></div>
+<div class="scheda-hidden" id="scheda-82"><p>Il Sangallensis 12 è un leggendario trascritto a San Gallo attorno al X secolo. La <em>Memoria sancti Michaelis</em> è copiata ai ff. 130–134, con scrittura carolina ordinata. Il testo è completo, privo dell’additamentum, e presenta rubriche in rosso. È un testimone precoce per la diffusione del testo in area tedesca.</p></div>
+<div class="scheda-hidden" id="scheda-83"><p>Il Sangallensis 550 è un leggendario composito del IX secolo. La <em>Memoria sancti Michaelis</em> è trasmessa con ampie abbreviazioni, senza rubriche. Il testo è frammentario ma importante per la sua antichità e la testimonianza della leggenda in ambiente sangallese.</p></div>
+<div class="scheda-hidden" id="scheda-84"><p>Il Sangallensis 558 è uno dei testimoni più antichi, databile al primo quarto del IX secolo. La <em>Memoria sancti Michaelis</em> è copiata con cura e presenta interventi marginali di confronto con altri esemplari. È stato uno dei codici base per l’edizione critica ed è fondamentale per lo studio delle prime fasi di diffusione.</p></div>
+<div class="scheda-hidden" id="scheda-85"><p>Il codice Coloniensis 19 (Dombibliothek Köln) contiene una delle redazioni più antiche e complete della <em>Memoria</em>, con rubriche latine originali. Utilizzato da Waitz, riflette una fase precoce di circolazione franca del testo.</p></div>
+<div class="scheda-hidden" id="scheda-86"><p>Il Ripollensis 74 (Archivio della Corona d’Aragona) è un caso singolare: trasmette solo l’additamentum della leggenda. Copiato a Ripoll nell’XI secolo, è un esempio della circolazione autonoma di segmenti del testo.</p></div>
+<div class="scheda-hidden" id="scheda-87"><p>Il codice Vat. lat. 8565, benché non contenga il testo, attesta la ricorrenza liturgica della dedicazione di san Michele il 29 settembre, confermando il culto diffuso dell’Arcangelo nel calendario benedettino.</p></div>
+<div class="scheda-hidden" id="scheda-88"><p>Frammenti presenti nei tomi Vallicelliani VII e XXIII conservano porzioni del testo della <em>Memoria</em>, tra cui rubriche e note marginali che includono l’additamentum. Testimoniano l’uso liturgico e lo smembramento posteriore di codici completi.</p></div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script>
+    (function() {
+      function openModal() {
+        const modal = document.getElementById('scheda-modal');
+        modal.style.display = 'block';
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('scheda-modal');
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'scheda-close') closeModal();
+        if (e.target && e.target.id === 'scheda-modal') closeModal();
+      });
+
+      $(document).ready(function() {
+        // DataTables: ordinamento e ricerca
+        $('#manoscritti').DataTable({
+          pageLength: 25,
+          order: [[0, 'asc']],
+          stateSave: true,
+          language: {
+            search: 'Cerca:',
+            lengthMenu: 'Mostra _MENU_ voci',
+            info: 'Mostro _START_–_END_ di _TOTAL_ voci',
+            infoEmpty: 'Nessuna voce disponibile',
+            infoFiltered: '(filtrato da _MAX_ voci totali)',
+            zeroRecords: 'Nessun risultato',
+            paginate: {
+              first: 'Prima',
+              previous: 'Precedente',
+              next: 'Successiva',
+              last: 'Ultima'
+            }
+          }
+        });
+
+        // Event delegation: funziona anche dopo sort/paginazione DataTables
+        $('#manoscritti').on('click', '.scheda-btn', function() {
+          const id = String($(this).data('id') ?? '');
+          const row = this.closest('tr');
+          const titolo = row
+            ? Array.from(row.children).slice(0, 3).map(td => td.textContent.trim()).join(' – ')
+            : ('Scheda ' + id);
+
+          const store = document.getElementById('scheda-' + id);
+          const html = store ? store.innerHTML : '<p><em>Scheda non disponibile.</em></p>';
+
+          document.getElementById('scheda-title').textContent = titolo;
+          document.getElementById('scheda-text').innerHTML = html;
+
+          openModal();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
